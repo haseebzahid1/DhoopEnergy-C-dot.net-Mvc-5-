@@ -10,7 +10,7 @@
         {
             var url = Url.Action("Details", "Blog", new { id = post.Slug });
             <article class="post">
-                <a href="@url" tabindex="-1" aria-hidden="true"><img src="@Url.Content("~/Content/images/" + post.Image)" alt="" /></a>
+                <a class="shot" href="@url" tabindex="-1" aria-hidden="true"><img src="@Url.Content("~/Content/images/" + post.Image)" alt="" /><span class="shot-label">Read the guide @Icons.Icon("arrow")</span></a>
                 <div>
                     <div class="meta">@post.Topic, @post.ReadMinutes minute read</div>
                     <h2><a href="@url">@post.Title</a></h2>
