@@ -93,6 +93,75 @@
     update();
   });
 
+  // Brands: cards rise as they scroll into view. On a new type, the ones that do not fit
+  // shrink away, the rest slide to their new places, and new ones appear one after another.
+  document.querySelectorAll(".brands").forEach((brands) => {
+    const list = brands.querySelector(".brand-list");
+    const cards = [...list.children];
+    const count = brands.querySelector(".brand-count strong");
+    const ease = "cubic-bezier(.2, .8, .2, 1)";
+    // Measured from the list, so scrolling during the change does not matter
+    const place = () => {
+      const home = list.getBoundingClientRect();
+      return new Map(cards.filter((c) => !c.hidden).map((c) => {
+        const at = c.getBoundingClientRect();
+        return [c, { left: at.left - home.left, top: at.top - home.top }];
+      }));
+    };
+    let turn = 0;
+    brands.classList.add("live");
+
+    const filter = async () => {
+      const mine = ++turn;
+      const id = brands.querySelector("input:checked").id;
+      const fits = (card) => id === "brand-all" || card.dataset.types.split(" ").includes(id.slice("brand-".length));
+      const total = cards.filter(fits).length;
+      const move = !still.matches;
+
+      // Start from what is on screen now, even in the middle of an earlier change
+      const from = place();
+      const height = list.offsetHeight;
+      [list, ...cards].forEach((el) => el.getAnimations().forEach((a) => a.id === "brands" && a.cancel()));
+
+      const leaving = cards.filter((c) => !c.hidden && !fits(c));
+      if (move && leaving.length) {
+        await Promise.all(leaving.map((c) => c.animate(
+          [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(.88)" }],
+          { id: "brands", duration: 190, easing: "ease-in", fill: "forwards" }).finished)).catch(() => {});
+        if (mine !== turn) return;
+      }
+      count.textContent = total;
+      cards.forEach((c) => {
+        c.hidden = !fits(c);
+        c.getAnimations().forEach((a) => a.id === "brands" && a.cancel());
+      });
+      if (!move) return;
+
+      list.animate([{ height: height + "px" }, { height: list.offsetHeight + "px" }], { id: "brands", duration: 480, easing: ease });
+      let next = 0;
+      place().forEach((to, card) => {
+        const old = from.get(card);
+        if (old) {
+          const x = old.left - to.left, y = old.top - to.top;
+          if (x || y) card.animate([{ transform: `translate(${x}px, ${y}px)` }, { transform: "none" }], { id: "brands", duration: 480, easing: ease });
+        } else {
+          card.animate([{ opacity: 0, transform: "translateY(26px) scale(.94)" }, { opacity: 1, transform: "none" }],
+            { id: "brands", duration: 420, delay: 60 + Math.min(next++, 10) * 40, easing: ease, fill: "backwards" });
+        }
+      });
+    };
+    brands.querySelector("fieldset").addEventListener("change", filter);
+
+    if (still.matches) return;
+    const seen = new IntersectionObserver((entries) => entries.filter((e) => e.isIntersecting).forEach((e, i) => {
+      seen.unobserve(e.target);
+      if (turn) return;
+      e.target.animate([{ opacity: 0, transform: "translateY(44px)" }, { opacity: 1, transform: "none" }],
+        { id: "brands", duration: 600, delay: i * 80, easing: ease, fill: "backwards" });
+    }));
+    cards.forEach((c) => seen.observe(c));
+  });
+
   // Voltage check: the answer for the reading, in the colour of its band
   const volts = document.querySelector(".volts");
   if (volts) {

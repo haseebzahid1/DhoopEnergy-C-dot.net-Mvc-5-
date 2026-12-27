@@ -350,7 +350,11 @@ a:hover { color: var(--ink); }
 
 .brand-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
 .brands .note { margin-top: 1.25rem; }
-.brands fieldset { margin-bottom: 1.5rem; }
+.brands fieldset { margin-bottom: 1rem; }
+/* site.js adds .live and moves the cards itself. Without it, the rules below still filter them. */
+.brand[hidden], .brands:not(.live) .brand-count { display: none; }
+.brand-count { margin-bottom: 1.25rem; color: var(--ink-soft); }
+.brand-count strong { color: var(--ink); font-size: 1.35rem; font-weight: 750; font-variant-numeric: tabular-nums; }
 .brand { position: relative; display: flex; flex-direction: column; padding: 1.35rem 1.4rem; border-radius: var(--round); background: var(--white); box-shadow: 0 0 0 1px var(--line); transition: transform .3s ease, box-shadow .3s ease; }
 .brand:hover { transform: translateY(-3px); box-shadow: var(--lift); }
 .brand h3 { font-size: 1.6rem; font-weight: 750; font-stretch: 114%; letter-spacing: -.02em; }
@@ -358,11 +362,11 @@ a:hover { color: var(--ink); }
 .brand .brand-types { margin-block: .25rem .6rem; font-weight: 600; color: var(--leaf); }
 .brand .more { margin-top: auto; color: var(--ink); }
 .brand .more::after { content: ""; position: absolute; inset: 0; border-radius: var(--round); }
-.brands:has(#brand-Hybrid:checked) .brand:not([data-types~="Hybrid"]),
-.brands:has(#brand-On-grid:checked) .brand:not([data-types~="On-grid"]),
-.brands:has(#brand-Off-grid:checked) .brand:not([data-types~="Off-grid"]),
-.brands:has(#brand-Lithium:checked) .brand:not([data-types~="Lithium"]),
-.brands:has(#brand-Tubular:checked) .brand:not([data-types~="Tubular"]) { display: none; }
+.brands:not(.live):has(#brand-Hybrid:checked) .brand:not([data-types~="Hybrid"]),
+.brands:not(.live):has(#brand-On-grid:checked) .brand:not([data-types~="On-grid"]),
+.brands:not(.live):has(#brand-Off-grid:checked) .brand:not([data-types~="Off-grid"]),
+.brands:not(.live):has(#brand-Lithium:checked) .brand:not([data-types~="Lithium"]),
+.brands:not(.live):has(#brand-Tubular:checked) .brand:not([data-types~="Tubular"]) { display: none; }
 
 /* The colour of the answer follows the reading */
 .volts { --level: var(--sun); display: grid; overflow: hidden; border-radius: var(--round); box-shadow: 0 0 0 1px var(--line), var(--lift); }
