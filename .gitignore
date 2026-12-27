@@ -1,0 +1,16 @@
+# Visual Studio
+.vs/
+bin/
+obj/
+*.user
+*.suo
+
+# NuGet restores these from packages.config
+packages/
+
+# Local backups
+*.zip
+
+# Logos of the old site, no longer used
+UnitedEnergy/Content/images/logo.png
+UnitedEnergy/Content/images/logo-white.png

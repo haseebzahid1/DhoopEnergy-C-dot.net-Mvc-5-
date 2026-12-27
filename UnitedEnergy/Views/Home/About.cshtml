@@ -1,0 +1,29 @@
+﻿@{
+    ViewBag.Title = "About us";
+}
+@Html.Partial("_PageHead", new PageHead("About us", "We help homes and businesses make, store and use their own power.", "art-house.svg", "A two-storey house with solar panels on its flat roof"))
+
+<section class="section">
+    <div class="wrap split top">
+        <h2>Solar should be easy to understand</h2>
+        <div class="stack">
+            <p>Buying solar can mean comparing quotes that use different panels, different sizes and different words for the same thing. We try to make that simpler.</p>
+            <p>We start with how you use power. Then we recommend a system that fits your roof and budget, tell you what each part does, and give you the full price before any work begins.</p>
+            <p>We can also look after the system later: cleaning, maintenance, repairs, and adding a battery or charger.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section tint">
+    <div class="wrap">
+        <div class="section-head"><h2>What you can expect from us</h2></div>
+        <div class="rows two">
+            <div><h3>A clear price</h3><p>Your quote lists the equipment and the installation. There are no hidden costs.</p></div>
+            <div><h3>The right size</h3><p>We work from your bill and your roof. If a smaller system does the job, we will say so.</p></div>
+            <div><h3>Tested before we leave</h3><p>We test the system with you, connect the app and show you how to switch it off safely.</p></div>
+            <div><h3>Help afterwards</h3><p>Cleaning, checks, repairs, or a battery when you are ready for one.</p></div>
+        </div>
+    </div>
+</section>
+
+@Html.Partial("_QuoteBand")

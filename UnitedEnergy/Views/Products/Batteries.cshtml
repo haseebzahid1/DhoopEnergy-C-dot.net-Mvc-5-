@@ -1,0 +1,76 @@
+﻿@{
+    ViewBag.Title = "Batteries";
+}
+@Html.Partial("_PageHead", new PageHead("Batteries", "Store the solar you do not use in the day, and use it at night or during loadshedding.", "art-battery.svg", "A home battery running a lamp and a screen at night"))
+
+<section class="section">
+    <div class="wrap">
+        <div class="section-head">
+            <h2>How much storage makes sense?</h2>
+            <p class="lead">Size a battery by what you use between sunset and sunrise, not by your total use.</p>
+        </div>
+        <table class="stacked">
+            <caption>A starting guide. Not all of a battery’s rated capacity is usable, so check the usable figure.</caption>
+            <thead><tr><th scope="col">Usable storage</th><th scope="col">Power used overnight</th><th scope="col">What it can cover</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">5 kWh</th><td data-label="Overnight use">Up to 5 kWh</td><td>Lights, fans, fridge, TV and internet for the evening</td></tr>
+                <tr><th scope="row">10 kWh</th><td data-label="Overnight use">5 to 10 kWh</td><td>The above, plus one inverter AC for part of the night</td></tr>
+                <tr><th scope="row">13 kWh or more</th><td data-label="Overnight use">Over 10 kWh</td><td>Larger homes, two ACs for part of the night, or longer loadshedding</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="section tint">
+    <div class="wrap split top">
+        <h2>Three things to ask about</h2>
+        <div class="rows">
+            <div><h3>Backup in loadshedding</h3><p>Not every battery provides it. If you want it, we choose the circuits to keep running and wire them for backup.</p></div>
+            <div><h3>Your current inverter</h3><p>A battery can often be added to existing solar. Some homes need a hybrid inverter or a separate battery inverter.</p></div>
+            <div><h3>How long your loadshedding lasts</h3><p>Tell us how many hours the power goes, and what must stay on. A few short breaks need far less storage than a whole evening.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap">
+        <div class="section-head">
+            <h2>Lithium or tubular?</h2>
+            <p class="lead">Lithium costs more on day one. Tubular costs less, but you replace it sooner.</p>
+        </div>
+        <table class="stacked compare">
+            <thead><tr><th scope="col">Compare</th><th scope="col">Lithium</th><th scope="col">Tubular</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">Life</th><td data-label="Lithium">About 4,000 to 6,000 charges</td><td data-label="Tubular">Far fewer, often 2 to 4 years of daily use</td></tr>
+                <tr><th scope="row">How much you can use</th><td data-label="Lithium">About 90% of its size</td><td data-label="Tubular">About half of its size</td></tr>
+                <tr><th scope="row">Care</th><td data-label="Lithium">None</td><td data-label="Tubular">Top up with distilled water</td></tr>
+                <tr><th scope="row">Where it goes</th><td data-label="Lithium">On a wall, in the shade</td><td data-label="Tubular">On the floor, with fresh air</td></tr>
+                <tr><th scope="row">Usual warranty</th><td data-label="Lithium">5 to 10 years</td><td data-label="Tubular">1 to 3 years</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="section tint">
+    <div class="wrap">
+        <div class="section-head">
+            <h2>Brands you can choose</h2>
+            <p class="lead">Pick the inverter first, then a battery its maker approves.</p>
+        </div>
+        @Html.Partial("_Brands", ProductBrand.Batteries)
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap split">
+        <div class="stack">
+            <h2>Already have solar?</h2>
+            <p>Tell us the size of your system, the inverter brand and roughly how old it is. We will tell you if a battery can be added to it.</p>
+            <div class="actions">
+                <a class="btn" href="@Url.Action("Index", "Quote", new { services = "Battery storage" })">Get a battery quote</a>
+                <a class="btn btn-line" href="@Url.Action("BatteryStorage", "Services")">How installation works</a>
+            </div>
+        </div>
+        <img class="photo" src="~/Content/images/house-ev.jpg" alt="Modern house with rooftop solar and an electric car charging in the carport" loading="lazy" />
+    </div>
+</section>

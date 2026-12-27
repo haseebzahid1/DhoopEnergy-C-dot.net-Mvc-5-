@@ -1,0 +1,145 @@
+﻿@{
+    ViewBag.Title = "Solar, batteries and EV charging";
+}
+<section class="hero on-sun">
+    <div class="wrap">
+        <div class="hero-text">
+            <h1>Run your home on your own roof</h1>
+            <p class="lead">Solar panels, batteries and EV chargers for homes and businesses in Pakistan. Cut your bill, keep going through loadshedding, and know the full price up front.</p>
+            <div class="actions">
+                <a class="btn" href="@Url.Action("Buy", "Solar")">Buy your system</a>
+                @if (SiteInfo.Phone != "")
+                {
+                    <a class="btn btn-line" href="@SiteInfo.PhoneLink">@Icons.Icon("phone") @SiteInfo.Phone</a>
+                }
+                else
+                {
+                    <a class="btn btn-line" href="@Url.Action("Index", "Packages")">See system sizes</a>
+                }
+            </div>
+        </div>
+        @Html.Partial("_Roof")
+    </div>
+</section>
+<div class="wrap">
+    @Html.Partial("_SizeFinder", "wide")
+</div>
+
+<section class="promises" aria-label="Why choose us">
+    <ul class="wrap">
+        <li>@Icons.Icon("tag")<div><strong>Upfront pricing</strong><span>No hidden costs added later</span></div></li>
+        <li>@Icons.Icon("check")<div><strong>Sized to your bill</strong><span>Not bigger than you need</span></div></li>
+        <li>@Icons.Icon("clock")<div><strong>Ready for loadshedding</strong><span>Battery backup if you want it</span></div></li>
+        <li>@Icons.Icon("file")<div><strong>Paperwork help</strong><span>We apply for net billing with you</span></div></li>
+    </ul>
+</section>
+
+<section class="section">
+    <div class="wrap">
+        <div class="section-head">
+            <h2>What we install</h2>
+            <p class="lead">Start with solar and add the rest when you are ready, or do it all at once.</p>
+        </div>
+        <div class="tiles">
+            <a class="tile" href="@Url.Action("Residential", "Solar")">
+                <img src="~/Content/images/art-panels.svg" alt="" loading="lazy" />
+                <div><h3>Solar panels</h3><p>Systems from 5 to 15 kW for homes, and larger designs for businesses.</p></div>
+            </a>
+            <a class="tile" href="@Url.Action("Batteries", "Products")">
+                <img src="~/Content/images/art-battery.svg" alt="" loading="lazy" />
+                <div><h3>Batteries</h3><p>Keep daytime power for the evening and for loadshedding.</p></div>
+            </a>
+            <a class="tile" href="@Url.Action("EvChargers", "Products")">
+                <img src="~/Content/images/art-ev.svg" alt="" loading="lazy" />
+                <div><h3>EV chargers</h3><p>Charge at home, from the sun when it is shining.</p></div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="section tint">
+    <div class="wrap">
+        <div class="day">
+            <div class="day-side">
+                <h2>One day on your roof</h2>
+                <p>This home has panels, a battery and a hybrid inverter. Pick a time to see where its power comes from.</p>
+                <fieldset>
+                    <legend class="visually-hidden">Time of day</legend>
+                    <div class="choices">
+                        <div class="choice"><input type="radio" name="time" id="time-1" /><label for="time-1">Morning</label></div>
+                        <div class="choice"><input type="radio" name="time" id="time-2" checked /><label for="time-2">Midday</label></div>
+                        <div class="choice"><input type="radio" name="time" id="time-3" /><label for="time-3">Evening</label></div>
+                        <div class="choice"><input type="radio" name="time" id="time-4" /><label for="time-4">Loadshedding</label></div>
+                    </div>
+                </fieldset>
+                <div class="day-texts" aria-live="polite">
+                    <div class="day-text"><h3>The sun is low</h3><p>The panels start to work, and the grid covers the rest.</p></div>
+                    <div class="day-text"><h3>The roof does the work</h3><p>The panels run the home, fill the battery and charge the car. What is left goes to the grid.</p></div>
+                    <div class="day-text"><h3>The battery takes over</h3><p>You use the power you stored at midday, in the hours when units often cost the most.</p></div>
+                    <div class="day-text"><h3>The street is dark, you are not</h3><p>The grid is off. The battery keeps your fans, lights, fridge and Wi-Fi on until it runs low.</p></div>
+                </div>
+            </div>
+            @Html.Partial("_DayScene")
+        </div>
+        <h3 class="parts-title">How the parts work together</h3>
+        <ul class="parts">
+            <li>@Icons.Icon("sun")<strong>Panels</strong> Turn daylight into DC power on your roof.</li>
+            <li>@Icons.Icon("inverter")<strong>Inverter</strong> Changes it to the AC power your home uses.</li>
+            <li>@Icons.Icon("battery")<strong>Battery</strong> Stores what you do not use, for the evening or loadshedding.</li>
+            <li>@Icons.Icon("plug")<strong>EV charger</strong> Sends spare solar to your car before it goes to the grid.</li>
+            <li>@Icons.Icon("phone")<strong>Monitoring</strong> Shows what you make and use, on your phone.</li>
+        </ul>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap">
+        <div class="section-head">
+            <h2>Know what you are buying</h2>
+            <p class="lead">Plain answers on the parts that decide how long a system lasts.</p>
+        </div>
+        <ul class="services">
+            <li>@Icons.Icon("inverter")<h3>Inverter brands</h3><p>@ProductBrand.Inverters.Length brands sold in Pakistan, and what each type can do.</p><a class="more" href="@Url.Action("Inverters", "Products")">Compare inverters @Icons.Icon("arrow")</a></li>
+            <li>@Icons.Icon("battery")<h3>Battery brands</h3><p>Lithium or tubular, and how much storage you need.</p><a class="more" href="@Url.Action("Batteries", "Products")">Compare batteries @Icons.Icon("arrow")</a></li>
+            <li>@Icons.Icon("shield")<h3>Breakers and wires</h3><p>Does your supply cut off when the voltage goes over 240? See why, and what to fit.</p><a class="more" href="@Url.Action("Wiring", "Products")">Check your voltage @Icons.Icon("arrow")</a></li>
+        </ul>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap">
+        <div class="section-head"><h2>From first call to switched on</h2></div>
+        <ol class="steps">
+            <li><h3>Tell us about your place</h3><p>Ask for a quote online. A summer electricity bill helps us get the size right.</p></li>
+            <li><h3>Get a design and a price</h3><p>We check your roof and distribution board (DB), then send a layout and the full cost.</p></li>
+            <li><h3>We install it</h3><p>We agree a date, fit the system and test it. See <a href="@Url.Action("Details", "Blog", new { id = "getting-ready-for-installation-day" })">how to get ready</a>.</p></li>
+            <li><h3>You take over</h3><p>We show you the app and give you the invoice, manual and warranty papers.</p></li>
+        </ol>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap split top">
+        <h2>Questions people ask first</h2>
+        <div class="faq">
+            <details>
+                <summary>Can I sell extra power to the grid? @Icons.Icon("chevron")</summary>
+                <p>Yes, through net billing. Since 9 February 2026, new connections are paid in rupees for the units they send out, at a much lower rate than the price of the units they buy. So you save the most by using your solar power yourself. Your distribution company, such as LESCO, IESCO or K-Electric, handles the application. <a href="https://nepra.org.pk/" rel="noopener">NEPRA</a> sets the rules and the rate, and both can change.</p>
+            </details>
+            <details>
+                <summary>Will solar work on a cloudy day? @Icons.Icon("chevron")</summary>
+                <p>Yes, but it makes less. Panels run on daylight, so output falls under cloud, in fog and in smog. The monthly figures on this site are averages across the year.</p>
+            </details>
+            <details>
+                <summary>Will it work during loadshedding? @Icons.Icon("chevron")</summary>
+                <p>Not with a standard on-grid system. It switches off with the grid, to protect the people working on the lines. For loadshedding you need a hybrid inverter and a battery. We set them up to run what matters most, such as fans, lights, the fridge and Wi-Fi.</p>
+            </details>
+            <details>
+                <summary>Can I add a battery later? @Icons.Icon("chevron")</summary>
+                <p>Yes. If you think you will, tell us now. A hybrid inverter makes the later job simpler.</p>
+            </details>
+        </div>
+    </div>
+</section>
+
+@Html.Partial("_QuoteBand")

@@ -1,0 +1,47 @@
+﻿@helper NavLink(string text, string action, string controller)
+{
+    var route = ViewContext.RouteData.Values;
+    var current = string.Equals((string)route["controller"], controller, StringComparison.OrdinalIgnoreCase)
+        && string.Equals((string)route["action"], action, StringComparison.OrdinalIgnoreCase);
+    <a href="@Url.Action(action, controller, new { id = "" })" @(current ? Html.Raw("aria-current=\"page\"") : null)>@text</a>
+}
+<header class="site-header">
+    <div class="wrap">
+        <a class="site-logo" href="@Url.Action("Index", "Home")" aria-label="@SiteInfo.CompanyName, home page">
+            @Html.Partial("_Logo")
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="Main">
+            <ul>
+                <li>
+                    <button type="button" aria-expanded="false">Solar @Icons.Icon("chevron")</button>
+                    <div class="sub"><ul>
+                        <li>@NavLink("For homes", "Residential", "Solar")</li>
+                        <li>@NavLink("For businesses", "Commercial", "Solar")</li>
+                        <li>@NavLink("System sizes", "Index", "Packages")</li>
+                        <li>@NavLink("Buy your system", "Buy", "Solar")</li>
+                    </ul></div>
+                </li>
+                <li>
+                    <button type="button" aria-expanded="false">Products @Icons.Icon("chevron")</button>
+                    <div class="sub"><ul>
+                        <li>@NavLink("Inverters", "Inverters", "Products")</li>
+                        <li>@NavLink("Batteries", "Batteries", "Products")</li>
+                        <li>@NavLink("EV chargers", "EvChargers", "Products")</li>
+                        <li>@NavLink("Breakers and wires", "Wiring", "Products")</li>
+                    </ul></div>
+                </li>
+                <li>@NavLink("Services", "Index", "Services")</li>
+                <li>@NavLink("Guides", "Index", "Blog")</li>
+                <li>@NavLink("About", "About", "Home")</li>
+                <li>@NavLink("Contact", "Index", "Contact")</li>
+                <li class="nav-quote"><a href="@Url.Action("Index", "Quote")">Get a free quote</a></li>
+            </ul>
+        </nav>
+        @if (SiteInfo.Phone != "")
+        {
+            <a class="header-phone" href="@SiteInfo.PhoneLink" aria-label="Call @SiteInfo.Phone">@Icons.Icon("phone") <span>@SiteInfo.Phone</span></a>
+        }
+        <a class="btn" href="@Url.Action("Index", "Quote")">Get a quote</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </div>
+</header>

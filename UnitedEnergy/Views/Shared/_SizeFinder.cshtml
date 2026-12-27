@@ -1,0 +1,21 @@
+﻿@model string
+@{
+    // The model is an optional extra CSS class: "wide" for one row on the home page.
+    var sizes = SystemSize.All.Select(s => new { name = s.Name, low = s.LowMonthlyUnits, high = s.HighMonthlyUnits, panels = s.Panels });
+}
+<div class="finder @Model" data-sizes="@Json.Encode(sizes)" data-larger="@QuoteViewModel.SizeChoices.Last()" data-quote-url="@Url.Action("Index", "Quote")">
+    <div class="finder-ask">
+        <h2>What size do you need?</h2>
+        <label for="usage">Units you use <output for="usage">700 a month</output></label>
+        <input type="range" id="usage" min="100" max="2200" step="50" value="700" />
+        <div class="finder-ends" aria-hidden="true"><span>100</span><span>2,200</span></div>
+    </div>
+    <div class="finder-result" aria-live="polite">
+        <div class="finder-size">7 kW</div>
+        <p>Makes about 740 to 950 units a month from around 12 panels.</p>
+    </div>
+    <div class="finder-go">
+        <a class="btn" href="@Url.Action("Index", "Quote")">Get a quote for this size</a>
+        <p class="note">Your electricity bill shows the units you used each month. This is an estimate: output changes with your city, roof and season.</p>
+    </div>
+</div>

@@ -1,0 +1,15 @@
+﻿<section class="band on-sun">
+    <div class="wrap">
+        <div>
+            <h2>Find out what it would cost</h2>
+            <p>Send a few details and we will reply with a quote for your property.</p>
+        </div>
+        <div class="actions">
+            <a class="btn" href="@Url.Action("Index", "Quote")">Get a free quote</a>
+            @if (SiteInfo.Phone != "")
+            {
+                <a class="btn btn-line" href="@SiteInfo.PhoneLink">@Icons.Icon("phone") @SiteInfo.Phone</a>
+            }
+        </div>
+    </div>
+</section>

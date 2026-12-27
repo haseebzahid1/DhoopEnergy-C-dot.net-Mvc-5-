@@ -1,0 +1,65 @@
+﻿@{
+    ViewBag.Title = "Solar for homes";
+}
+@Html.Partial("_PageHead", new PageHead("Solar for homes", "Use your own power during the day and buy less from the grid.", "art-panels.svg", "Rows of solar panels in bright sun"))
+
+<section class="section">
+    <div class="wrap split top">
+        <div class="stack">
+            <h2>Where the savings come from</h2>
+            <p>Each unit you use straight from your roof is one you do not buy. Power you send to the grid is paid for under net billing, at a much lower rate than the price you pay to buy it.</p>
+            <p>So the best system is not always the biggest one. It is the one that matches the power you can use in daylight, with room for what you plan to add.</p>
+        </div>
+        <ul class="ticks">
+            <li>@Icons.Icon("check") Run the washing machine, iron and water pump in daylight</li>
+            <li>@Icons.Icon("check") Fill the water tank in the middle of the day</li>
+            <li>@Icons.Icon("check") Cool the house before the evening peak hours</li>
+            <li>@Icons.Icon("check") Charge your electric car or bike while the sun is up</li>
+            <li>@Icons.Icon("check") Add a battery if you use most power at night or have long loadshedding</li>
+        </ul>
+    </div>
+</section>
+
+<section class="section tint">
+    <div class="wrap">
+        <div class="section-head"><h2>Choose a size</h2></div>
+        @Html.Partial("_SizeTable")
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap">
+        <div class="section-head">
+            <h2>Panels we install</h2>
+            <p class="lead">All three are available in every system size. Your quote names the exact model and its warranty.</p>
+        </div>
+        <div class="products">
+            @foreach (var panel in QuoteViewModel.PanelChoices)
+            {
+                <article class="product">
+                    <div class="product-photo"><img src="@Url.Content("~/Content/images/panel-" + panel.ToLower() + ".png")" alt="@panel solar panel" loading="lazy" /></div>
+                    <div class="product-body">
+                        <h3>@panel</h3>
+                        <a class="more" href="@Url.Action("Buy", "Solar", new { panel })">Buy a @panel system @Icons.Icon("arrow")</a>
+                    </div>
+                </article>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="section tint">
+    <div class="wrap split top">
+        <div class="stack">
+            <h2>See it working on your phone</h2>
+            <p>Every inverter brand we install has its own app. We connect it to your Wi-Fi and show you how to read it before we leave.</p>
+        </div>
+        <ul class="ticks">
+            <li>@Icons.Icon("check") How much power you are making now</li>
+            <li>@Icons.Icon("check") How much you made today, this month and this year</li>
+            <li>@Icons.Icon("check") Whether the system is running normally</li>
+        </ul>
+    </div>
+</section>
+
+@Html.Partial("_QuoteBand")

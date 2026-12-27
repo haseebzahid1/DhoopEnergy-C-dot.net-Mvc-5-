@@ -1,0 +1,8 @@
+﻿@{
+    // The first word of the company name goes on the first line, the rest on the second.
+    var name = SiteInfo.CompanyName.Split(new[] { ' ' }, 2);
+}
+<span class="logo">
+    <svg viewBox="2 2 28 28" aria-hidden="true"><path class="logo-sun" d="M9.5 16a6.500 6.500 0 0 1 13 0z" /><path class="logo-rays" d="M16 3v3M6.800 6.800l2.100 2.100M25.200 6.800l-2.100 2.100M3 16h3M26 16h3" /><path class="logo-panel" d="M7 18L12.4 18L11.7 22.6L4.91 22.6zM13.6 18L18.4 18L19.1 22.6L12.9 22.6zM19.6 18L25 18L27.09 22.6L20.3 22.6zM4.36 23.8L11.52 23.8L10.73 29L2 29zM12.72 23.8L19.28 23.8L20.07 29L11.93 29zM20.48 23.8L27.64 23.8L30 29L21.27 29z" /></svg>
+    <span>@name[0] <span>@(name.Length > 1 ? name[1] : "")</span></span>
+</span>

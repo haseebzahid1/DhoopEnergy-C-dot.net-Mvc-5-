@@ -1,0 +1,47 @@
+﻿@{
+    ViewBag.Title = "Services";
+    var services = new[]
+    {
+        new { Icon = "sun", Name = "Solar installation", Service = "Solar panels", Text = "New systems for homes and businesses. We design, install and test them, and help with the net billing application." },
+        new { Icon = "battery", Name = "Battery storage", Service = "Battery storage", Text = "A battery with new solar, or added to the system you have. We can include backup for loadshedding." },
+        new { Icon = "plug", Name = "EV charger installation", Service = "EV charger", Text = "A wall charger in your garage or car porch, on its own circuit." },
+        new { Icon = "inverter", Name = "Inverter replacement", Service = "Inverter replacement", Text = "When an inverter fails or you want to add a battery, we fit a new one that suits your panels." },
+        new { Icon = "drop", Name = "Maintenance", Service = "Maintenance", Text = "Panel cleaning and a check of the wiring, structure and output, with a note of anything that needs fixing." },
+        new { Icon = "wrench", Name = "Repairs", Service = "Repairs", Text = "Low output, error lights or storm damage. We find the fault and price the repair before we start." }
+    };
+}
+@Html.Partial("_PageHead", new PageHead("Services", "New systems, upgrades to old ones, and help when something stops working.", "art-install.svg", "A solar panel being lifted onto a roof frame, with a ladder and a hard hat"))
+
+<section class="section">
+    <div class="wrap">
+        <ul class="services">
+            @foreach (var item in services)
+            {
+                <li>
+                    @Icons.Icon(item.Icon)
+                    <h2>@item.Name</h2>
+                    <p>@item.Text</p>
+                    <a class="more" href="@Url.Action("Index", "Quote", new { services = item.Service })">Get a quote<span class="visually-hidden"> for @item.Name</span> @Icons.Icon("arrow")</a>
+                </li>
+            }
+        </ul>
+    </div>
+</section>
+
+<section class="section tint">
+    <div class="wrap split top">
+        <div class="stack">
+            <h2>Is your system making less than it did?</h2>
+            <p>Check these first. They may save you a visit.</p>
+        </div>
+        <ul class="ticks">
+            <li>@Icons.Icon("check") Is the inverter showing a red light or an error code? Write it down.</li>
+            <li>@Icons.Icon("check") When were the panels last cleaned? Dust can lower output a lot.</li>
+            <li>@Icons.Icon("check") Has a tree or a new building started to shade the roof?</li>
+            <li>@Icons.Icon("check") Are you comparing the same month? Output is lower in winter, fog and smog.</li>
+            <li>@Icons.Icon("check") Has the app lost its Wi-Fi connection? The system may still be working.</li>
+        </ul>
+    </div>
+</section>
+
+@Html.Partial("_QuoteBand")

@@ -1,0 +1,96 @@
+﻿@model QuoteViewModel
+@{
+    ViewBag.Title = "Get a free quote";
+}
+@Html.Partial("_PageHead", new PageHead("Get a free quote", "It takes about two minutes. If you are not sure of an answer, skip it and we will ask."))
+
+<section class="section tint form-page">
+    <div class="wrap split wide-left top">
+        <div>
+            @using (Html.BeginForm("Index", "Quote", null, FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                @Html.ValidationSummary(true)
+                <fieldset data-require-one="Please choose at least one.">
+                    <legend>What do you need?</legend>
+                    <div class="choices">
+                        @foreach (var choice in QuoteViewModel.ServiceChoices)
+                        {
+                            @Html.Tick("Services", choice, "checkbox", Model.Services.Contains(choice))
+                        }
+                    </div>
+                    @Html.ValidationMessageFor(m => m.Services)
+                </fieldset>
+                <fieldset>
+                    <legend>Where is it for?</legend>
+                    <div class="choices">
+                        @foreach (var choice in QuoteViewModel.PropertyChoices)
+                        {
+                            @Html.Tick("PropertyType", choice, "radio", Model.PropertyType == choice)
+                        }
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend>Solar system size</legend>
+                    <div class="choices">
+                        @foreach (var choice in QuoteViewModel.SizeChoices)
+                        {
+                            @Html.Tick("Size", choice, "radio", Model.Size == choice)
+                        }
+                    </div>
+                </fieldset>
+                if (Model.Panel != null || Model.Inverter != null)
+                {
+                    <fieldset>
+                        <legend>Products you chose</legend>
+                        <div class="choices">
+                            @if (Model.Panel != null)
+                            {
+                                <div class="choice"><input type="checkbox" name="Panel" id="Panel" value="@Model.Panel" checked /><label for="Panel">@Icons.Icon("check") @Model.Panel panels</label></div>
+                            }
+                            @if (Model.Inverter != null)
+                            {
+                                <div class="choice"><input type="checkbox" name="Inverter" id="Inverter" value="@Model.Inverter" checked /><label for="Inverter">@Icons.Icon("check") @Model.Inverter inverter</label></div>
+                            }
+                        </div>
+                    </fieldset>
+                }
+                <fieldset>
+                    <legend>Your power use <span class="optional">(optional)</span></legend>
+                    <div class="form-grid">
+                        @Html.Choose(m => m.PowerBill, "Electricity bill, one summer month", QuoteViewModel.PowerBillChoices)
+                        @Html.Choose(m => m.AirConditioners, "Number of ACs", QuoteViewModel.AirConditionerChoices)
+                    </div>
+                    <p class="note" style="margin-top:.6rem">This helps us check that the size is right for you.</p>
+                </fieldset>
+                <fieldset>
+                    <legend>Your details</legend>
+                    <div class="form-grid">
+                        <div class="full">@Html.Field(m => m.Name, "Your name", new { maxlength = 100, autocomplete = "name" })</div>
+                        @Html.Field(m => m.Email, "Email", new { type = "email", maxlength = 100, autocomplete = "email" })
+                        @Html.Field(m => m.Phone, "Phone", new { type = "tel", maxlength = 20, placeholder = "0300 1234567", autocomplete = "tel" })
+                        @Html.Field(m => m.City, "City", new { maxlength = 100, autocomplete = "address-level2" })
+                        @Html.Field(m => m.Suburb, "Area", new { maxlength = 100, autocomplete = "address-level3" }, optional: true)
+                        <div class="full">@Html.Field(m => m.AdditionalInformation, "Anything else we should know?", new { maxlength = 2000 }, optional: true, multiline: true)</div>
+                    </div>
+                </fieldset>
+                <div class="form-foot">
+                    <button class="btn" type="submit">Request my quote</button>
+                    <p class="note">We use your details only to answer this request.</p>
+                </div>
+            }
+        </div>
+        <aside class="summary sticky">
+            <h2>What happens next</h2>
+            <ul class="ticks" style="margin-top:1rem">
+                <li>@Icons.Icon("check") You get a request number straight away</li>
+                <li>@Icons.Icon("check") We contact you to check the details</li>
+                <li>@Icons.Icon("check") You receive a design and the full price</li>
+            </ul>
+            @if (SiteInfo.Phone != "")
+            {
+                <p style="margin-top:1.25rem">Prefer to talk? Call <a href="@SiteInfo.PhoneLink">@SiteInfo.Phone</a>.</p>
+            }
+        </aside>
+    </div>
+</section>

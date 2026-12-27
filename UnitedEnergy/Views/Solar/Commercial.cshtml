@@ -1,0 +1,41 @@
+﻿@{
+    ViewBag.Title = "Solar for businesses";
+}
+@Html.Partial("_PageHead", new PageHead("Solar for businesses", "Most businesses use power while the sun is up. That is when solar saves the most.", "panels-wind.jpg", "Solar panels in front of trees and wind turbines"))
+
+<section class="section">
+    <div class="wrap split top">
+        <h2>Is your site a good fit?</h2>
+        <div class="rows">
+            <div><h3>You use power in the daytime</h3><p>Offices, shops, factories, cold storage and schools can use most of what they make.</p></div>
+            <div><h3>You have clear roof space</h3><p>Allow about 32 square feet for each panel. We check the roof structure, its age and any shade.</p></div>
+            <div><h3>You plan to stay</h3><p>If you rent, you need the owner’s agreement. We can give them the drawings they ask for.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="section tint">
+    <div class="wrap">
+        <div class="section-head"><h2>How a business project runs</h2></div>
+        <ol class="steps">
+            <li><h3>Review your usage</h3><p>We look at 12 months of bills and your opening hours, to see when you use power.</p></li>
+            <li><h3>Inspect the site</h3><p>We check the roof, the main electrical panel and safe access.</p></li>
+            <li><h3>Design and approval</h3><p>We size the system and apply to your distribution company, such as LESCO or K-Electric, to connect it.</p></li>
+            <li><h3>Install around you</h3><p>We plan the work, and any time without power, to suit your opening hours.</p></li>
+        </ol>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap split">
+        <img class="photo" src="~/Content/images/carport.jpg" alt="Electric car parked under a solar carport" loading="lazy" />
+        <div class="stack">
+            <h2>More than the roof</h2>
+            <p>Solar can also shade a car park and charge staff or customer cars. A battery can cover the expensive evening peak hours, and keep you open in loadshedding with less diesel for the generator.</p>
+            <p>Tell us what you have in mind and we will work out which parts are worth doing first.</p>
+            <a class="btn" href="@Url.Action("Index", "Quote", new { propertyType = "Business", services = "Solar panels" })">Get a business quote</a>
+        </div>
+    </div>
+</section>
+
+@Html.Partial("_QuoteBand")

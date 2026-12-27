@@ -1,0 +1,14 @@
+﻿@model PageHead
+<section class="page-head on-sun @(Model.Image == null ? "" : "pictured")">
+    <div class="wrap @(Model.Image == null ? "" : "with-image")">
+        <div>
+            <p class="crumbs"><a href="@Url.Action("Index", "Home", new { id = "" })">Home</a> / @Model.Title</p>
+            <h1>@Model.Title</h1>
+            <p class="lead">@Model.Lead</p>
+        </div>
+        @if (Model.Image != null)
+        {
+            <img src="@Url.Content("~/Content/images/" + Model.Image)" alt="@Model.ImageAlt" />
+        }
+    </div>
+</section>

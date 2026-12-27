@@ -1,0 +1,181 @@
+﻿@{
+    ViewBag.Title = "Breakers and wires";
+    const int startVolts = 245;
+    const int startMetres = 15;
+    var band = VoltageBand.For(startVolts);
+    var first = SystemWiring.All[1];
+    var loads = new[]
+    {
+        new { Name = "Lights and fans", Breaker = 10 },
+        new { Name = "Sockets, fridge, 1 HP pump", Breaker = 16 },
+        new { Name = "AC, 1 or 1.5 ton", Breaker = 20 },
+        new { Name = "Electric geyser, 3 kW", Breaker = 20 },
+        new { Name = "AC, 2 ton", Breaker = 25 },
+        new { Name = "EV charger, 7 kW", Breaker = 40 }
+    };
+}
+@Html.Partial("_PageHead", new PageHead("Breakers and wires", "Voltage is not the same in every city, or even on every street. Check yours, then see the protection and the wire a solar system needs."))
+
+<section class="section">
+    <div class="wrap">
+        <div class="volts" data-bands="@Json.Encode(VoltageBand.All)" data-quote-url="@Url.Action("Index", "Quote")" data-level="@band.Level">
+            <div class="volts-ask">
+                <h2>What is the voltage at your home?</h2>
+                <label for="volts">Move this to your reading <output for="volts">@startVolts V</output></label>
+                <input type="range" id="volts" min="140" max="300" step="1" value="@startVolts" />
+                <div class="volts-scale" aria-hidden="true"><span>Low</span><span>Normal<br />218 to 242</span><span>High</span></div>
+                <p class="note">Read it from your voltage protector, your inverter screen, or ask an electrician with a meter. Check in the morning, at 2 pm and at 9 pm, because it changes through the day.</p>
+            </div>
+            <div class="volts-answer" aria-live="polite">
+                <p class="volts-level">@band.Title</p>
+                <p data-volts-text>@band.Text</p>
+                <h3>What suits this</h3>
+                <ul class="ticks">
+                    @foreach (var item in band.Suits)
+                    {
+                        <li>@Icons.Icon("check") <span>@item</span></li>
+                    }
+                </ul>
+                <a class="btn" href="@Url.Action("Index", "Quote", new { services = "Solar panels", voltage = startVolts })">Get a quote for this supply</a>
+            </div>
+        </div>
+        <p class="note">The normal range is NEPRA’s limit: 5% either side of 230 V.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap split top">
+        <div class="stack">
+            <h2>Why does my supply cut off above 240?</h2>
+            <p>It is usually the voltage protector, not the breaker. It is doing its job, so do not bypass it or set it higher to stop the cuts.</p>
+            <p>With a hybrid inverter and a battery, your home keeps running while the protector waits for the grid to settle.</p>
+        </div>
+        <div class="rows">
+            <div><h3>Breaker</h3><p>Trips when the current is too high, from too much load or a short circuit. You switch it back on by hand.</p></div>
+            <div><h3>Voltage protector</h3><p>Cuts the supply when the voltage is too high or too low. It comes back by itself after a short wait.</p></div>
+            <div><h3>Surge protector (SPD)</h3><p>Catches a sudden spike, such as lightning nearby. It cannot fix voltage that stays high.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="section tint">
+    <div class="wrap">
+        <div class="section-head"><h2>Which system suits your area?</h2></div>
+        <table class="stacked compare">
+            <thead><tr><th scope="col">What you see at home</th><th scope="col">System that suits</th><th scope="col">Why</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">Steady supply, few cuts</th><td data-label="System">On-grid</td><td>The lowest price, and no battery to replace.</td></tr>
+                <tr><th scope="row">Loadshedding every day</th><td data-label="System">Hybrid and battery</td><td>Fans, lights and fridge stay on when the grid goes.</td></tr>
+                <tr><th scope="row">High voltage in the day</th><td data-label="System">Hybrid and battery</td><td>The home runs on solar even when the grid is cut off for safety.</td></tr>
+                <tr><th scope="row">Low voltage in the evening</th><td data-label="System">Hybrid and battery</td><td>The battery takes the evening load, so ACs do not strain.</td></tr>
+                <tr><th scope="row">No grid, or only a few hours</th><td data-label="System">Off-grid</td><td>Made to run without the grid. It needs a larger battery.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap">
+        <div class="day wiring">
+            <div class="day-side">
+                <h2>How it is all connected</h2>
+                <p>Pick a part to find it in the drawing.</p>
+                <fieldset>
+                    <legend class="visually-hidden">Part of the system</legend>
+                    <div class="choices">
+                        <div class="choice"><input type="radio" name="part" id="part-1" /><label for="part-1">Panels</label></div>
+                        <div class="choice"><input type="radio" name="part" id="part-2" checked /><label for="part-2">DC box</label></div>
+                        <div class="choice"><input type="radio" name="part" id="part-3" /><label for="part-3">Inverter</label></div>
+                        <div class="choice"><input type="radio" name="part" id="part-4" /><label for="part-4">Battery</label></div>
+                        <div class="choice"><input type="radio" name="part" id="part-5" /><label for="part-5">Voltage protector</label></div>
+                        <div class="choice"><input type="radio" name="part" id="part-6" /><label for="part-6">Main board</label></div>
+                        <div class="choice"><input type="radio" name="part" id="part-7" /><label for="part-7">Earth</label></div>
+                    </div>
+                </fieldset>
+                <div class="day-texts" aria-live="polite">
+                    <div class="day-text"><h3>Panels</h3><p>They make DC power, often at several hundred volts. Use solar DC cable in two colours, inside UPVC pipe.</p></div>
+                    <div class="day-text"><h3>DC breaker and surge protector</h3><p>They sit between the panels and the inverter. The breaker must be a DC type. An ordinary AC breaker may not stop a DC spark.</p></div>
+                    <div class="day-text"><h3>Inverter</h3><p>Turns DC into the AC your home uses, and decides whether power comes from the sun, the battery or the grid.</p></div>
+                    <div class="day-text"><h3>Battery</h3><p>Has its own DC breaker close by. This cable carries the most current in the system, so it is short and thick.</p></div>
+                    <div class="day-text"><h3>Voltage protector and main breaker</h3><p>They stand between the grid and everything else, and cut the supply when the voltage is unsafe.</p></div>
+                    <div class="day-text"><h3>Main board (DB)</h3><p>Every circuit has its own breaker here, so one fault does not switch off the whole home.</p></div>
+                    <div class="day-text"><h3>Earth</h3><p>Panel frames, the inverter and the boxes all go to earth. A solar system needs two earth rods, at 5 ohms or less.</p></div>
+                </div>
+                <p class="wire-key"><span class="key-dc">DC power</span><span class="key-ac">AC power</span></p>
+            </div>
+            @Html.Partial("_WiringScene")
+        </div>
+    </div>
+</section>
+
+<section class="section tint">
+    <div class="wrap">
+        <div class="section-head">
+            <h2>Breaker and wire for your solar system</h2>
+            <p class="lead">Choose a size, then set how far the inverter is from your main board. A longer run needs thicker wire.</p>
+        </div>
+        <div class="gauge" data-systems="@Json.Encode(SystemWiring.All)">
+            <div>
+                <fieldset>
+                    <legend>System size</legend>
+                    <div class="choices">
+                        @foreach (var system in SystemWiring.All)
+                        {
+                            @Html.Tick("wire-size", system.Name, "radio", system == first)
+                        }
+                    </div>
+                </fieldset>
+                <label for="metres">Inverter to main board <output for="metres">@startMetres metres</output></label>
+                <input type="range" id="metres" min="5" max="60" step="5" value="@startMetres" />
+            </div>
+            <dl aria-live="polite">
+                <div class="main"><dt>AC breaker</dt><dd data-wire="breaker">@first.Breaker A</dd></div>
+                <div class="main"><dt>AC copper wire</dt><dd data-wire="cable">@first.CableFor(startMetres)</dd></div>
+                <div><dt>Supply</dt><dd data-wire="supply">Single phase, about @first.Amps A</dd></div>
+                <div><dt>Panel side</dt><dd data-wire="panels">@first.Strings row of panels, with a 20 A DC breaker and 6 mm² solar cable</dd></div>
+                <div><dt>Battery side (48 V)</dt><dd data-wire="battery">@first.BatteryBreaker A DC breaker, wire as the inverter manual says</dd></div>
+            </dl>
+        </div>
+        <p class="note">For copper wire in pipe at 45 °C, with a quarter more than the full current and no more than 2% voltage loss. A hybrid inverter can take more from the grid than it makes, so if its manual asks for a larger size, the manual wins.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap">
+        <div class="section-head">
+            <h2>Wire for the load in your home</h2>
+            <p class="lead">The breaker protects the wire. A bigger breaker on a thin wire can start a fire.</p>
+        </div>
+        <table class="stacked compare">
+            <thead><tr><th scope="col">Circuit</th><th scope="col">Breaker</th><th scope="col">Copper wire</th><th scope="col">Nearest old size</th></tr></thead>
+            <tbody>
+                @foreach (var load in loads)
+                {
+                    var cable = CableSize.ForBreaker(load.Breaker);
+                    <tr><th scope="row">@load.Name</th><td data-label="Breaker">@load.Breaker A</td><td data-label="Copper wire">@cable.Name</td><td data-label="Nearest old size">@cable.OldName</td></tr>
+                }
+            </tbody>
+        </table>
+        <p class="note" style="margin-top:1.25rem">For normal runs inside a home, one circuit in each pipe, at 45 °C. Several circuits in one pipe, or a long run, need thicker wire.</p>
+    </div>
+</section>
+
+<section class="section tint">
+    <div class="wrap split top">
+        <div class="stack">
+            <h2>Check before you pay the installer</h2>
+            <p>These figures help you plan and ask good questions. A qualified electrician must confirm the final sizes on site.</p>
+            <div class="actions"><a class="btn" href="@Url.Action("Index", "Quote")">Ask us to check my home</a></div>
+        </div>
+        <ul class="ticks">
+            <li>@Icons.Icon("check") <span>The breakers on the panel side say DC, with a voltage above that of your row of panels</span></li>
+            <li>@Icons.Icon("check") <span>The wire is pure copper from a known maker, with the size printed on it</span></li>
+            <li>@Icons.Icon("check") <span>There is a surge protector on the DC side and on the AC side</span></li>
+            <li>@Icons.Icon("check") <span>The earth has been tested, and you have seen the reading</span></li>
+            <li>@Icons.Icon("check") <span>For net billing, there is a switch the electricity company can reach and lock</span></li>
+            <li>@Icons.Icon("check") <span>Brand, model and rating of every breaker and wire are written on your quote</span></li>
+        </ul>
+    </div>
+</section>
+
+@Html.Partial("_QuoteBand")

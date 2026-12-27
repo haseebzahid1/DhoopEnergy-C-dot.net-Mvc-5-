@@ -1,0 +1,62 @@
+﻿<footer class="site-footer">
+    <div class="wrap footer-main">
+        <div>
+            @Html.Partial("_Logo")
+            <p>Solar, batteries and EV charging for homes and businesses.</p>
+        </div>
+        <nav aria-label="Solar and products">
+            <h2>Solar and products</h2>
+            <ul>
+                <li><a href="@Url.Action("Residential", "Solar")">Solar for homes</a></li>
+                <li><a href="@Url.Action("Commercial", "Solar")">Solar for businesses</a></li>
+                <li><a href="@Url.Action("Inverters", "Products")">Inverters</a></li>
+                <li><a href="@Url.Action("Batteries", "Products")">Batteries</a></li>
+                <li><a href="@Url.Action("EvChargers", "Products")">EV chargers</a></li>
+                <li><a href="@Url.Action("Wiring", "Products")">Breakers and wires</a></li>
+            </ul>
+        </nav>
+        <nav aria-label="Company">
+            <h2>Company</h2>
+            <ul>
+                <li><a href="@Url.Action("Index", "Services")">Services</a></li>
+                <li><a href="@Url.Action("Index", "Blog", new { id = "" })">Guides</a></li>
+                <li><a href="@Url.Action("About", "Home")">About us</a></li>
+                <li><a href="@Url.Action("Index", "Contact")">Contact</a></li>
+                @foreach (var link in SiteInfo.SocialLinks)
+                {
+                    <li><a href="@link.Value" rel="noopener">@link.Key</a></li>
+                }
+            </ul>
+        </nav>
+        <div>
+            <h2>Talk to us</h2>
+            <ul>
+                @if (SiteInfo.Phone != "")
+                {
+                    <li><a class="contact-row" href="@SiteInfo.PhoneLink">@Icons.Icon("phone") @SiteInfo.Phone</a></li>
+                }
+                @if (SiteInfo.WhatsAppLink != "")
+                {
+                    <li><a class="contact-row" href="@SiteInfo.WhatsAppLink" rel="noopener">@Icons.Icon("chat") WhatsApp</a></li>
+                }
+                @if (SiteInfo.Email != "")
+                {
+                    <li><a class="contact-row" href="mailto:@SiteInfo.Email">@Icons.Icon("mail") @SiteInfo.Email</a></li>
+                }
+                @if (SiteInfo.Address != "")
+                {
+                    <li class="contact-row">@Icons.Icon("pin") @SiteInfo.Address</li>
+                }
+                <li><a href="@Url.Action("Index", "Quote")">Get a free quote</a></li>
+                <li><a href="@Url.Action("Index", "Contact")">Send a message</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="wrap footer-end">
+        <span>© @DateTime.Now.Year @SiteInfo.CompanyName</span>
+        @if (SiteInfo.LicenceNumber != "")
+        {
+            <span>Licence @SiteInfo.LicenceNumber</span>
+        }
+    </div>
+</footer>

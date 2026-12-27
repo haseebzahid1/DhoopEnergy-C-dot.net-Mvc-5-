@@ -1,0 +1,57 @@
+﻿@{
+    ViewBag.Title = "Inverters";
+}
+@helper Yes(string text)
+{
+    <span class="yes">@Icons.Icon("check") @text</span>
+}
+@Html.Partial("_PageHead", new PageHead("Inverters", "The inverter turns power from your panels into power your home can use. It works all day, every day, so it is worth choosing well."))
+
+<section class="section">
+    <div class="wrap">
+        <div class="section-head">
+            <h2>What an inverter can do</h2>
+            <p class="lead">There are three types. Loadshedding is the main thing that decides between them.</p>
+        </div>
+        <table class="stacked compare">
+            <thead><tr><th scope="col">Function</th><th scope="col">On-grid</th><th scope="col">Hybrid</th><th scope="col">Off-grid</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">Runs the home on solar</th><td data-label="On-grid">@Yes("Yes")</td><td data-label="Hybrid">@Yes("Yes")</td><td data-label="Off-grid">@Yes("Yes")</td></tr>
+                <tr><th scope="row">Works in loadshedding</th><td data-label="On-grid">No</td><td data-label="Hybrid">@Yes("With a battery")</td><td data-label="Off-grid">@Yes("With a battery")</td></tr>
+                <tr><th scope="row">Charges a battery</th><td data-label="On-grid">No</td><td data-label="Hybrid">@Yes("Yes")</td><td data-label="Off-grid">@Yes("Yes")</td></tr>
+                <tr><th scope="row">Sends extra units to the grid</th><td data-label="On-grid">@Yes("Yes")</td><td data-label="Hybrid">@Yes("Yes, if approved")</td><td data-label="Off-grid">Usually not</td></tr>
+                <tr><th scope="row">Uses the battery at peak rates</th><td data-label="On-grid">No</td><td data-label="Hybrid">@Yes("Yes")</td><td data-label="Off-grid">@Yes("Most models")</td></tr>
+                <tr><th scope="row">Lets go of the grid when voltage is unsafe</th><td data-label="On-grid">@Yes("Yes, and stops")</td><td data-label="Hybrid">@Yes("Yes, and runs on the battery")</td><td data-label="Off-grid">@Yes("Yes, and runs on the battery")</td></tr>
+                <tr><th scope="row">Shows your units on a phone app</th><td data-label="On-grid">@Yes("Most models")</td><td data-label="Hybrid">@Yes("Most models")</td><td data-label="Off-grid">Some models</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="section tint">
+    <div class="wrap">
+        <div class="section-head">
+            <h2>Brands you can choose</h2>
+            <p class="lead">These are sold in Pakistan. Tell us which you like, or let us suggest one for your bill and your area.</p>
+        </div>
+        @Html.Partial("_Brands", ProductBrand.Inverters)
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap split top">
+        <div class="stack">
+            <h2>Before you choose</h2>
+            <p>A good brand in the wrong setup still gives trouble. Your voltage, breakers and wires matter as much as the name on the box.</p>
+            <div class="actions"><a class="btn" href="@Url.Action("Wiring", "Products")">Check your voltage and wires</a></div>
+        </div>
+        <div class="rows">
+            <div><h3>Who repairs it in your city?</h3><p>Ask for the service centre and a written local warranty, not only the maker’s promise.</p></div>
+            <div><h3>What voltage range does it accept?</h3><p>If your supply is often high or low, a wide grid range keeps the inverter connected for longer.</p></div>
+            <div><h3>Does it match the battery?</h3><p>The inverter and battery must be able to talk to each other. Ask for the maker’s list of approved batteries.</p></div>
+            <div><h3>Single or three phase?</h3><p>Your meter and connection decide this. Send us a photo of the meter and we can usually tell you.</p></div>
+        </div>
+    </div>
+</section>
+
+@Html.Partial("_QuoteBand")

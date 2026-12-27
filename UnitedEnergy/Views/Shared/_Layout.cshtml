@@ -1,0 +1,32 @@
+﻿@functions {
+    // The file's date is added to its address, so browsers fetch it again after a change.
+    string Asset(string path)
+    {
+        return Url.Content(path) + "?v=" + System.IO.File.GetLastWriteTimeUtc(Server.MapPath(path)).Ticks;
+    }
+}
+<!DOCTYPE html>
+<html lang="en-PK">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="@(ViewBag.Description ?? "Solar panels, home batteries and EV chargers for homes and businesses. Get a free quote from " + SiteInfo.CompanyName + ".")" />
+    <title>@ViewBag.Title - @SiteInfo.CompanyName</title>
+    <link rel="icon" type="image/svg+xml" href="~/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@("@")100..115,400..750&display=swap" />
+    <style>@@media (prefers-reduced-motion: no-preference) { @@view-transition { navigation: auto; } }</style>
+    <link rel="stylesheet" href="@Asset("~/Content/css/site.css")" />
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    @Html.Partial("_Header")
+    <main id="main">
+        @RenderBody()
+    </main>
+    @Html.Partial("_Footer")
+    <button class="to-top" type="button" aria-label="Back to top">@Icons.Icon("chevron")</button>
+    <script src="@Asset("~/Scripts/site.js")"></script>
+</body>
+</html>

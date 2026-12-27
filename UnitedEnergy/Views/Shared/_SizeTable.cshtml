@@ -1,0 +1,23 @@
+﻿<ul class="sizes">
+    @foreach (var size in SystemSize.All)
+    {
+        <li class="size">
+            <span class="array" aria-hidden="true">@for (var i = 0; i < size.Panels; i++) {<i></i>}</span>
+            <h3>@size.Name</h3>
+            <p class="size-for"><strong>@size.Suits</strong></p>
+            <ul class="ticks">
+                @foreach (var item in size.Runs)
+                {
+                    <li>@Icons.Icon("check") @item</li>
+                }
+            </ul>
+            <dl>
+                <div><dt>Makes each month</dt><dd>@size.LowMonthlyUnits.ToString("N0") to @size.HighMonthlyUnits.ToString("N0") units</dd></div>
+                <div><dt>Panels</dt><dd>about @size.Panels</dd></div>
+                <div><dt>Roof space</dt><dd>about @size.RoofArea sq ft</dd></div>
+            </dl>
+            <a class="btn" href="@Url.Action("Index", "Quote", new { services = "Solar panels", size = size.Name })">Get a quote<span class="visually-hidden"> for @size.Name</span></a>
+        </li>
+    }
+</ul>
+<p class="note">Estimates, based on 585 W panels and a yearly average of 3.5 to 4.5 units a day for each kW. One unit is 1 kWh.</p>

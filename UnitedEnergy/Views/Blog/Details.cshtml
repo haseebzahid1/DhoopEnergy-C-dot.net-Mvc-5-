@@ -1,0 +1,26 @@
+﻿@model BlogPost
+@{
+    ViewBag.Title = Model.Title;
+    ViewBag.Description = Model.Summary;
+}
+<section class="page-head on-sun">
+    <div class="wrap">
+        <div class="article" style="width:100%">
+            <p class="crumbs"><a href="@Url.Action("Index", "Blog", new { id = "" })">Guides</a> / @Model.Topic</p>
+            <h1 style="font-size:clamp(2rem,4.5vw,3rem)">@Model.Title</h1>
+            <p class="lead">@Model.Summary</p>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap">
+        <article class="article">
+            <img class="photo" src="@Url.Content("~/Content/images/" + Model.Image)" alt="@Model.ImageAlt" />
+            @Html.Partial("~/Views/Blog/Posts/" + Model.Slug + ".cshtml")
+            <p style="margin-top:2.5rem"><a class="more" href="@Url.Action("Index", "Blog", new { id = "" })">See all guides @Icons.Icon("arrow")</a></p>
+        </article>
+    </div>
+</section>
+
+@Html.Partial("_QuoteBand")

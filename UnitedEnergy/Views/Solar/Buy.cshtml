@@ -1,0 +1,105 @@
+﻿@model QuoteViewModel
+@{
+    ViewBag.Title = "Buy your system";
+    var warranty = QuoteViewModel.PanelWarranty(Model.Panel);
+}
+@Html.Partial("_PageHead", new PageHead("Buy your system", "Choose the parts you like, add your details and get a price. We check that everything suits your roof before you commit."))
+
+<section class="section tint form-page">
+    @using (Html.BeginForm("Buy", "Solar", null, FormMethod.Post, new { id = "builder", @class = "wrap split wide-left top", data_panels = Json.Encode(SystemSize.All.ToDictionary(s => s.Name, s => s.Panels)) }))
+    {
+        <div>
+            @Html.AntiForgeryToken()
+            @Html.ValidationSummary(true)
+            <fieldset>
+                <legend>Panels</legend>
+                <div class="panel-choices">
+                    @foreach (var panel in QuoteViewModel.PanelChoices)
+                    {
+                        <div class="choice">
+                            <input type="radio" name="Panel" id="Panel-@panel" value="@panel" data-warranty="@QuoteViewModel.PanelWarranty(panel)" checked="@(panel == Model.Panel)" />
+                            <label for="Panel-@panel"><img src="@Url.Content("~/Content/images/panel-" + panel.ToLower() + ".png")" alt="" /> @panel</label>
+                        </div>
+                    }
+                </div>
+                <p class="warranty">@Icons.Icon("check") <span><strong>Panel warranty:</strong> <span data-warranty-text>@warranty</span></span></p>
+            </fieldset>
+            <fieldset>
+                <legend>System size</legend>
+                <div class="choices">
+                    @foreach (var size in QuoteViewModel.SizeChoices)
+                    {
+                        @Html.Tick("Size", size, "radio", size == Model.Size)
+                    }
+                </div>
+            </fieldset>
+            <fieldset>
+                <legend><label for="Inverter">Inverter</label></legend>
+                <div class="field">
+                    @Html.DropDownListFor(m => m.Inverter, new SelectList(QuoteViewModel.InverterChoices), "We recommend one", new { aria_describedby = "Inverter-note" })
+                </div>
+                <p class="note" id="Inverter-note" style="margin-top:.6rem">Not sure? <a href="@Url.Action("Inverters", "Products")">See what each brand offers</a>.</p>
+            </fieldset>
+            <fieldset>
+                <legend><label for="Quantity">Quantity</label></legend>
+                <div class="stepper">
+                    <button type="button" data-step="-1" aria-label="One less">&minus;</button>
+                    @Html.TextBoxFor(m => m.Quantity, new { type = "number", min = 1, max = QuoteViewModel.MaxQuantity, required = "required", aria_describedby = "Quantity-error Quantity-note" })
+                    <button type="button" data-step="1" aria-label="One more">+</button>
+                </div>
+                @Html.ValidationMessageFor(m => m.Quantity, null, new { id = "Quantity-error" })
+                <p class="note" id="Quantity-note">The number of systems. Most homes need one.</p>
+            </fieldset>
+            <fieldset>
+                <legend>Add to your system</legend>
+                <input type="hidden" name="Services" value="Solar panels" />
+                <div class="choices">
+                    @Html.Tick("Services", "Battery storage", "checkbox", Model.Services.Contains("Battery storage"))
+                    @Html.Tick("Services", "EV charger", "checkbox", Model.Services.Contains("EV charger"))
+                </div>
+            </fieldset>
+            <fieldset>
+                <legend>Where is it for?</legend>
+                <div class="choices">
+                    @foreach (var property in QuoteViewModel.PropertyChoices)
+                    {
+                        @Html.Tick("PropertyType", property, "radio", property == Model.PropertyType)
+                    }
+                </div>
+            </fieldset>
+            <fieldset>
+                <legend>Your power use <span class="optional">(optional)</span></legend>
+                <div class="form-grid">
+                    @Html.Choose(m => m.PowerBill, "Electricity bill, one summer month", QuoteViewModel.PowerBillChoices)
+                    @Html.Choose(m => m.AirConditioners, "Number of ACs", QuoteViewModel.AirConditionerChoices)
+                </div>
+                <p class="note" style="margin-top:.6rem">This helps us check that the size is right for you.</p>
+            </fieldset>
+            <fieldset>
+                <legend>Your details</legend>
+                <div class="form-grid">
+                    <div class="full">@Html.Field(m => m.Name, "Your name", new { maxlength = 100, autocomplete = "name" })</div>
+                    @Html.Field(m => m.Email, "Email", new { type = "email", maxlength = 100, autocomplete = "email" })
+                    @Html.Field(m => m.Phone, "Phone", new { type = "tel", maxlength = 20, placeholder = "0300 1234567", autocomplete = "tel" })
+                    @Html.Field(m => m.City, "City", new { maxlength = 100, autocomplete = "address-level2" })
+                    @Html.Field(m => m.Suburb, "Area", new { maxlength = 100, autocomplete = "address-level3" }, optional: true)
+                    <div class="full">@Html.Field(m => m.AdditionalInformation, "Anything else we should know?", new { maxlength = 2000 }, optional: true, multiline: true)</div>
+                </div>
+            </fieldset>
+        </div>
+        <aside class="summary sticky">
+            <h2>Your system</h2>
+            <div class="array" data-array aria-hidden="true"></div>
+            <dl>
+                <div><dt>Panels</dt><dd data-summary="Panel" data-empty="Not chosen">@Model.Panel</dd></div>
+                <div><dt>Panel warranty</dt><dd data-warranty-text>@warranty</dd></div>
+                <div><dt>Size</dt><dd data-summary="Size" data-empty="Not chosen">@Model.Size</dd></div>
+                <div><dt>Inverter</dt><dd data-summary="Inverter" data-empty="We recommend one">@(Model.Inverter ?? "We recommend one")</dd></div>
+                <div><dt>Quantity</dt><dd data-summary="Quantity" data-empty="1">@(Model.Quantity ?? 1)</dd></div>
+                <div><dt>Included</dt><dd data-summary="Services" data-empty="Solar panels">@string.Join(", ", Model.Services)</dd></div>
+            </dl>
+            <button class="btn" type="submit">Request my quote</button>
+            <p class="note">We use your details only to answer this request.</p>
+        </aside>
+    }
+</section>

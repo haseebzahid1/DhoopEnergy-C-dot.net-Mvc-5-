@@ -1,0 +1,36 @@
+﻿@model ProductBrand[]
+@{
+    var battery = Model == ProductBrand.Batteries;
+    var types = battery ? ProductBrand.BatteryTypes : ProductBrand.InverterTypes;
+}
+<div class="brands">
+    <fieldset>
+        <legend class="visually-hidden">Show brands by type</legend>
+        <div class="choices">
+            <div class="choice"><input type="radio" name="brand-type" id="brand-all" checked /><label for="brand-all">All brands</label></div>
+            @foreach (var type in types)
+            {
+                <div class="choice"><input type="radio" name="brand-type" id="brand-@type" /><label for="brand-@type">@type</label></div>
+            }
+        </div>
+    </fieldset>
+    <ul class="brand-list">
+        @foreach (var brand in Model)
+        {
+            <li class="brand" data-types="@string.Join(" ", brand.Types)">
+                <h3>@brand.Name</h3>
+                <p class="brand-types">@string.Join(", ", brand.Types)</p>
+                <p>@brand.Text</p>
+                @if (battery)
+                {
+                    <a class="more" href="@Url.Action("Index", "Quote", new { services = "Battery storage", battery = brand.Name })">Get a quote<span class="visually-hidden"> for a @brand.Name battery</span> @Icons.Icon("arrow")</a>
+                }
+                else
+                {
+                    <a class="more" href="@Url.Action("Index", "Quote", new { services = "Solar panels", inverter = brand.Name })">Get a quote<span class="visually-hidden"> for a @brand.Name inverter</span> @Icons.Icon("arrow")</a>
+                }
+            </li>
+        }
+    </ul>
+    <p class="note">We confirm the exact model, stock and local warranty in your quote.</p>
+</div>

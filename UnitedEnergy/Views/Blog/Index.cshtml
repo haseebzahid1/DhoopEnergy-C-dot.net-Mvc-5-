@@ -1,0 +1,24 @@
+﻿@model IEnumerable<BlogPost>
+@{
+    ViewBag.Title = "Guides";
+}
+@Html.Partial("_PageHead", new PageHead("Guides", "Short, plain answers to help you decide before you buy."))
+
+<section class="section">
+    <div class="wrap posts">
+        @foreach (var post in Model)
+        {
+            var url = Url.Action("Details", "Blog", new { id = post.Slug });
+            <article class="post">
+                <a href="@url" tabindex="-1" aria-hidden="true"><img src="@Url.Content("~/Content/images/" + post.Image)" alt="" /></a>
+                <div>
+                    <div class="meta">@post.Topic, @post.ReadMinutes minute read</div>
+                    <h2><a href="@url">@post.Title</a></h2>
+                    <p>@post.Summary</p>
+                </div>
+            </article>
+        }
+    </div>
+</section>
+
+@Html.Partial("_QuoteBand")

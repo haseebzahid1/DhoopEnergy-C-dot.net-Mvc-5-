@@ -1,0 +1,14 @@
+﻿@model string
+@{
+    ViewBag.Title = "Request received";
+}
+<section class="message-page wrap">
+    <span class="done">@Icons.Icon("check")</span>
+    <h1>Thanks, we have your request</h1>
+    <p class="lead">We will contact you soon to go over the details. Keep this number, so we can find your request quickly.</p>
+    <p class="request-no">Request number <strong>@Model</strong></p>
+    <div class="actions">
+        <a class="btn" href="@Url.Action("Index", "Blog")">Read our guides</a>
+        <a class="btn btn-line" href="@Url.Action("Index", "Home")">Back to home</a>
+    </div>
+</section>

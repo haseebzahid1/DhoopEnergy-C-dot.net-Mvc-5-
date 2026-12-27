@@ -1,0 +1,56 @@
+﻿@{
+    ViewBag.Title = "EV chargers";
+    var products = new[]
+    {
+        new { Name = "Fronius Wattpilot", Image = "charger-fronius.png", Text = "Pairs with Fronius solar systems so your car can charge from spare solar." },
+        new { Name = "Wallbox", Image = "charger-wallbox.png", Text = "A small, tidy charger that you control from your phone." }
+    };
+}
+@Html.Partial("_PageHead", new PageHead("EV chargers", "Plug in at home and start each day with the range you need.", "house-ev.jpg", "Modern house with rooftop solar and an electric car charging in the carport"))
+
+<section class="section">
+    <div class="wrap">
+        <div class="section-head">
+            <h2>How fast can you charge at home?</h2>
+            <p class="lead">Your power supply sets the limit, and so does your car.</p>
+        </div>
+        <table class="stacked">
+            <caption>Range is an estimate for a car that uses about 17 kWh for every 100 km.</caption>
+            <thead><tr><th scope="col">Charger</th><th scope="col">Power</th><th scope="col">Range added in an hour</th><th scope="col">Good for</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">Wall socket</th><td data-label="Power">about 2 kW</td><td data-label="Range per hour">about 12 km</td><td>Short daily trips</td></tr>
+                <tr><th scope="row">Single phase</th><td data-label="Power">up to 7 kW</td><td data-label="Range per hour">about 40 km</td><td>Most homes, charging overnight</td></tr>
+                <tr><th scope="row">Three phase</th><td data-label="Power">up to 22 kW</td><td data-label="Range per hour">65 to 130 km</td><td>Homes with three-phase power. Many cars accept only 11 kW.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="section tint">
+    <div class="wrap split top">
+        <div class="stack">
+            <h2>Chargers we install</h2>
+            <p>Both can be wall mounted. Tell us which car you have and where you park, and we will suggest the right model and cable length.</p>
+            <ul class="ticks">
+                <li>@Icons.Icon("check") Charging that follows your solar</li>
+                <li>@Icons.Icon("check") Timers, so you can stay out of the evening peak hours</li>
+                <li>@Icons.Icon("check") A power limit, so the charger does not overload your home</li>
+            </ul>
+        </div>
+        <div class="products">
+            @foreach (var item in products)
+            {
+                <article class="product">
+                    <div class="product-photo"><img src="@Url.Content("~/Content/images/" + item.Image)" alt="@item.Name charger" loading="lazy" /></div>
+                    <div class="product-body">
+                        <h3>@item.Name</h3>
+                        <p>@item.Text</p>
+                        <a class="more" href="@Url.Action("Index", "Quote", new { services = "EV charger" })">Get a quote<span class="visually-hidden"> for @item.Name</span> @Icons.Icon("arrow")</a>
+                    </div>
+                </article>
+            }
+        </div>
+    </div>
+</section>
+
+@Html.Partial("_QuoteBand")

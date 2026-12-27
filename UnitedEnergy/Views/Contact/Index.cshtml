@@ -1,0 +1,60 @@
+﻿@model ContactViewModel
+@{
+    ViewBag.Title = "Contact";
+}
+@Html.Partial("_PageHead", new PageHead("Contact", "Ask a question, book a visit or get help with a system you already have."))
+
+<section class="section tint">
+    <div class="wrap split top">
+        <div>
+            <h2>What you can ask us</h2>
+            <ul class="ticks" style="margin-top:1.25rem">
+                <li>@Icons.Icon("check") Which size suits your bill and your roof</li>
+                <li>@Icons.Icon("check") Whether a battery would cover your loadshedding</li>
+                <li>@Icons.Icon("check") How net billing works for a new connection</li>
+                <li>@Icons.Icon("check") Help with a system you already have</li>
+            </ul>
+            @if (SiteInfo.HasContactDetails)
+            {
+                <h2 style="margin-top:2.5rem">Reach us directly</h2>
+                <ul class="contact-list">
+                    @if (SiteInfo.Phone != "")
+                    {
+                        <li>@Icons.Icon("phone")<div><strong>Phone</strong><a href="@SiteInfo.PhoneLink">@SiteInfo.Phone</a></div></li>
+                    }
+                    @if (SiteInfo.WhatsAppLink != "")
+                    {
+                        <li>@Icons.Icon("chat")<div><strong>WhatsApp</strong><a href="@SiteInfo.WhatsAppLink" rel="noopener">Start a chat</a></div></li>
+                    }
+                    @if (SiteInfo.Email != "")
+                    {
+                        <li>@Icons.Icon("mail")<div><strong>Email</strong><a href="mailto:@SiteInfo.Email">@SiteInfo.Email</a></div></li>
+                    }
+                    @if (SiteInfo.Address != "")
+                    {
+                        <li>@Icons.Icon("pin")<div><strong>Address</strong>@SiteInfo.Address<br /><a href="https://www.google.com/maps/search/?api=1&query=@Url.Encode(SiteInfo.Address)" rel="noopener">Open in Google Maps</a></div></li>
+                    }
+                </ul>
+            }
+        </div>
+        <div class="form-card">
+            <h2>Send a message</h2>
+            @using (Html.BeginForm("Index", "Contact", FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                @Html.ValidationSummary(true)
+                <div class="form-grid">
+                    <div class="full">@Html.Field(m => m.Name, "Your name", new { maxlength = 100, autocomplete = "name" })</div>
+                    @Html.Field(m => m.Email, "Email", new { type = "email", maxlength = 100, autocomplete = "email" })
+                    @Html.Field(m => m.Phone, "Phone", new { type = "tel", maxlength = 20, placeholder = "0300 1234567", autocomplete = "tel" }, optional: true)
+                    <div class="full">@Html.Field(m => m.Suburb, "City", new { maxlength = 100, autocomplete = "address-level2" }, optional: true)</div>
+                    <div class="full">@Html.Field(m => m.Message, "How can we help?", new { maxlength = 2000 }, multiline: true)</div>
+                </div>
+                <div class="form-foot">
+                    <button class="btn" type="submit">Send message</button>
+                    <p class="note">For a price, use the <a href="@Url.Action("Index", "Quote")">quote form</a>. It asks what we need to know.</p>
+                </div>
+            }
+        </div>
+    </div>
+</section>

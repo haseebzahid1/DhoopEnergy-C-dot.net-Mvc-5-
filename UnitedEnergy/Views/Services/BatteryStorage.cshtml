@@ -1,0 +1,50 @@
+﻿@{
+    ViewBag.Title = "Battery installation";
+}
+@Html.Partial("_PageHead", new PageHead("Battery installation", "What happens when we add a battery to your home, with new solar or the system you already have.", "art-battery.svg", "A home battery running a lamp and a screen at night"))
+
+<section class="section">
+    <div class="wrap">
+        <div class="section-head"><h2>How it works</h2></div>
+        <ol class="steps">
+            <li><h3>Check what you have</h3><p>We look at your bills, inverter, distribution board and Wi-Fi.</p></li>
+            <li><h3>Choose a safe spot</h3><p>A battery needs shade and moving air, above all in summer. We keep it clear of bedrooms, windows, exits and direct heat.</p></li>
+            <li><h3>Fit and connect</h3><p>We mount the battery, connect it, and wire any backup circuits. The power is off for part of the job.</p></li>
+            <li><h3>Set it up with you</h3><p>We test it, connect the app and show you how to change the settings.</p></li>
+        </ol>
+    </div>
+</section>
+
+<section class="section tint">
+    <div class="wrap split top">
+        <h2>What to have ready</h2>
+        <ul class="ticks">
+            <li>@Icons.Icon("check") A recent electricity bill</li>
+            <li>@Icons.Icon("check") A photo of your distribution board (DB) with the door open</li>
+            <li>@Icons.Icon("check") A photo of your inverter and its label, if you have solar</li>
+            <li>@Icons.Icon("check") A list of what must stay on in loadshedding, such as fans, the fridge or medical equipment</li>
+        </ul>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap split top">
+        <h2>Battery questions</h2>
+        <div class="faq">
+            <details>
+                <summary>Can it go in the garage or car porch? @Icons.Icon("chevron")</summary>
+                <p>Often, yes. It depends on the wall, what is on the other side of it, and the space around the battery. It may also need protection from cars. We check this on site.</p>
+            </details>
+            <details>
+                <summary>How long does a battery last? @Icons.Icon("chevron")</summary>
+                <p>Many home batteries come with a warranty of about 10 years. They slowly hold less over time, and the warranty states how much capacity should be left at the end.</p>
+            </details>
+            <details>
+                <summary>Can I have a battery without solar? @Icons.Icon("chevron")</summary>
+                <p>Yes. It charges from the grid and runs your home in loadshedding, like a larger UPS. It will not lower your bill much on its own. For that you need solar as well.</p>
+            </details>
+        </div>
+    </div>
+</section>
+
+@Html.Partial("_QuoteBand")
